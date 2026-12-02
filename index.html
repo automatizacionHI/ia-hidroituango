@@ -121,7 +121,7 @@ label.l{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
 input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:var(--rs);padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border .2s;background:#fff}
 input[type=text]:focus,textarea:focus{border-color:var(--futuro)}
 textarea{min-height:120px;resize:vertical;line-height:1.5}
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.areas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .opt{border:2px solid var(--line);background:#fff;border-radius:var(--rs);padding:12px 14px;font-size:14px;font-weight:700;text-align:left;color:var(--ink);transition:all .15s}
 .opt.sel{border-color:var(--futuro);background:var(--futuro);color:#fff}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -172,6 +172,7 @@ footer img{height:38px}
 body.muro .cta, body.muro .fab, body.muro .hero-copy p{display:none}
 
 @media (max-width:640px){
+  .areas{grid-template-columns:1fr}
   .cta{width:100%;padding-right:20px}
   .fab{left:16px;right:16px;bottom:16px;justify-content:center}
   .levelbadge{top:auto;bottom:18px;left:6vw;right:auto;text-align:left}
@@ -206,7 +207,7 @@ body.muro .cta, body.muro .fab, body.muro .hero-copy p{display:none}
   <div class="stats">
     <div class="stat e"><b id="sDrops">0</b><small>gotas · proyectos</small></div>
     <div class="stat"><b id="sHours">0</b><small>horas al mes que liberaríamos</small></div>
-    <div class="stat"><b id="sAreas">0</b><small>áreas participando</small></div>
+    <div class="stat"><b id="sAreas">0</b><small>direcciones participando</small></div>
   </div>
 
   <div class="scene">
@@ -292,9 +293,7 @@ const IC_CLOCK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="curre
 const IC_TARGET = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
 const IC_LOCK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const AREAS = [
-  "Gerencia General","Secretaría General","Dirección Financiera","Dirección Técnica",
-  "Planeación Estratégica y Sostenibilidad","Comunicaciones y Relacionamiento",
-  "Gestión Humana y Administrativa","Jurídica","Tecnología e Información","Otra área"
+  "Gerencia General","Secretaría General","Dirección Financiera y Administrativa","Dirección Técnica"
 ];
 
 /* ========================================================= */
@@ -435,7 +434,7 @@ const steps = [
       <p class="help">Tu nombre aparecerá en tu gota del muro.</p>
       <label class="l">Nombre completo</label>
       <input type="text" id="fNombre" placeholder="Ej: María Fernanda Restrepo" value="${esc(f.nombre)}" autocomplete="name">
-      <label class="l">¿En qué área trabajas?</label>
+      <label class="l">¿En qué dirección trabajas?</label>
       <div class="areas">${AREAS.map(a=>`<button class="opt ${f.area===a?"sel":""}" data-area="${esc(a)}">${esc(a)}</button>`).join("")}</div>
       <div class="nav"><span></span><button class="btn prim" id="next" ${f.nombre.trim()&&f.area?"":"disabled"}>Continuar →</button></div>
     </div>`,
@@ -443,7 +442,7 @@ const steps = [
   () => `
     <div class="step">
       <div class="kicker">Paso 2 de 5 · Tu proyecto</div>
-      <h2>¿Qué proyecto de tu área te gustaría trabajar con IA?</h2>
+      <h2>¿Qué proyecto de tu dirección te gustaría trabajar con IA?</h2>
       <p class="help">Piensa en algo real de tu día a día: un informe que te toma horas, documentos que revisas, datos que consolidas, algo que quisieras hacer y hoy no alcanzas.</p>
       <label class="l">Ponle un nombre corto</label>
       <input type="text" id="fProyecto" maxlength="90" placeholder="Ej: Informe mensual de gestión para Junta" value="${esc(f.proyecto)}">
