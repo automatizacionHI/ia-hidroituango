@@ -106,7 +106,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- WIZARD ---------- */
 .overlay{position:fixed;inset:0;background:rgba(4,62,84,.82);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
-.panel{background:#fff;border-radius:var(--r);width:min(660px,100%);max-height:94vh;overflow:auto;border:var(--stroke) solid var(--futuro);position:relative}
+.panel{background:#fff;border-radius:var(--r);width:min(760px,100%);max-height:94vh;overflow:auto;border:var(--stroke) solid var(--futuro);position:relative}
 .panel-head{padding:24px 28px 0;display:flex;justify-content:space-between;align-items:center}
 .progress{display:flex;gap:8px;flex:1;margin-right:16px}
 .progress span{height:8px;flex:1;border-radius:4px;background:var(--line);transition:background .3s}
@@ -124,10 +124,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 .areas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .opt{border:2px solid var(--line);background:#fff;border-radius:var(--rs);padding:12px 14px;font-size:14px;font-weight:700;text-align:left;color:var(--ink);transition:all .15s}
 .opt.sel{border-color:var(--futuro);background:var(--futuro);color:#fff}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .bigopt{border:var(--stroke) solid var(--line);border-radius:var(--r);background:#fff;padding:22px 18px;text-align:left;transition:all .15s;color:var(--ink)}
 .bigopt .tile{width:56px;height:56px;border-radius:var(--rs);background:var(--energia);display:grid;place-items:center;color:#fff}
 .bigopt .tile.o{background:var(--oro)}
+.bigopt .tile.f{background:var(--futuro)}
 .bigopt .tile svg{width:30px;height:30px}
 .bigopt b{display:block;font-size:17px;margin-top:14px;color:var(--futuro)}
 .bigopt span{display:block;font-size:14px;margin-top:6px;line-height:1.4}
@@ -252,13 +253,7 @@ body.muro .cta, body.muro .fab, body.muro .hero-copy p{display:none}
   <rect x="0" y="8" width="420" height="18" rx="9" fill="#1fb748"/><rect x="432" y="8" width="520" height="18" rx="9" fill="#043e54"/><rect x="964" y="8" width="300" height="18" rx="9" fill="#3361e2"/><rect x="1276" y="8" width="324" height="18" rx="9" fill="#0c6605"/>
   <rect x="0" y="32" width="240" height="18" rx="9" fill="#0c6605"/><rect x="252" y="32" width="640" height="18" rx="9" fill="#3361e2"/><rect x="904" y="32" width="400" height="18" rx="9" fill="#ddae2a"/><rect x="1316" y="32" width="284" height="18" rx="9" fill="#1fb748"/>
 </svg>
-<section class="section" id="muro">
-  <div class="section-bg"></div><div class="section-veil"></div>
-  <h2>El muro de gotas</h2>
-  <p class="sub">Los proyectos del equipo y lo que la IA propone para llevarlos al siguiente nivel.</p>
-  <div class="filters" id="filters"></div>
-  <div class="wall" id="wall"></div>
-</section>
+
 
 <footer><span>Coordinación de Planeación Estratégica y Sostenibilidad · Proyecto de transformación digital con inteligencia artificial</span><img src="logo-reverso.png" alt="Sociedad Hidroituango"></footer>
 
@@ -272,14 +267,6 @@ body.muro .cta, body.muro .fab, body.muro .hero-copy p{display:none}
       <button class="x" id="closeWiz" aria-label="Cerrar">×</button>
     </div>
     <div id="stepBox"></div>
-  </div>
-</div>
-
-<!-- ================= PROPUESTA ================= -->
-<div class="overlay hidden" id="propModal">
-  <div class="panel">
-    <div class="panel-head"><div></div><button class="x" id="closeProp" aria-label="Cerrar">×</button></div>
-    <div class="step prop" id="propBox"></div>
   </div>
 </div>
 
@@ -303,16 +290,17 @@ const params = new URLSearchParams(location.search);
 if (params.get("modo") === "muro") document.body.classList.add("muro");
 
 let items = [];
+let stats = {total:0, horas:0, direcciones:0};
 let filter = "Todas";
 
 /* ---------- datos ---------- */
 async function load(){
   try{
-    if(!API_URL){ items = JSON.parse(localStorage.getItem("ia_demo")||"[]"); }
+    if(!API_URL){ const arr = JSON.parse(localStorage.getItem("ia_demo")||"[]"); stats = {total:arr.length, horas:arr.reduce((a,b)=>a+(Number(b.horasMes)||0),0), direcciones:new Set(arr.map(i=>i.area)).size}; }
     else{
-      const r = await fetch(API_URL + "?action=list&t=" + Date.now());
+      const r = await fetch(API_URL + "?action=stats&t=" + Date.now());
       const j = await r.json();
-      if(j.ok) items = j.items || [];
+      if(j.ok) stats = j.stats;
     }
   }catch(e){ console.warn("No se pudo cargar", e); }
   render();
@@ -338,15 +326,12 @@ function parseProp(p){ if(!p) return null; try{ return typeof p==="string" ? JSO
 function initials(n){ return String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase(); }
 
 function render(){
-  // estadísticas
-  const hours = items.reduce((a,b)=> a + (Number(b.horasMes)||0), 0);
-  const areas = new Set(items.map(i=>i.area).filter(Boolean));
-  animateNum($("#sDrops"), items.length);
-  animateNum($("#sHours"), Math.round(hours));
-  animateNum($("#sAreas"), areas.size);
+  animateNum($("#sDrops"), stats.total||0);
+  animateNum($("#sHours"), Math.round(stats.horas||0));
+  animateNum($("#sAreas"), stats.direcciones||0);
 
   // nivel del embalse
-  const pct = Math.min(100, Math.round(items.length / META_GOTAS * 100));
+  const pct = Math.min(100, Math.round((stats.total||0) / META_GOTAS * 100));
   $("#lvl").textContent = pct + "%";
   $("#lvlTxt").textContent = pct >= 100 ? "embalse lleno · turbinas a toda máquina" : "nivel del embalse · meta " + META_GOTAS + " gotas";
   const y = 360 - (pct/100) * 310;  // 360 = casi vacío, 50 = lleno hasta la cresta
@@ -355,34 +340,6 @@ function render(){
     $("#t"+i).classList.toggle("on", pct >= th);
     $("#lamp"+i).classList.toggle("on", pct >= th);
   });
-
-  // filtros
-  const allAreas = ["Todas", ...[...areas].sort()];
-  $("#filters").innerHTML = allAreas.map(a=>`<button class="chip ${a===filter?"active":""}" data-a="${esc(a)}">${esc(a)}</button>`).join("");
-  $("#filters").querySelectorAll(".chip").forEach(b=> b.onclick = ()=>{ filter = b.dataset.a; render(); });
-
-  // muro
-  const list = items.filter(i=> filter==="Todas" || i.area===filter).slice().reverse();
-  if(!list.length){ $("#wall").innerHTML = `<div class="empty">Aún no hay gotas aquí. Sé el primero en sumar tu proyecto.</div>`; return; }
-  $("#wall").innerHTML = list.map(i=>{
-    const p = parseProp(i.propuesta);
-    const imp = String(i.impacto||"");
-    const pills = [
-      imp.includes("tiempo") ? `<span class="pill t">${IC_CLOCK}${esc(i.horasMes||0)} h/mes</span>` : "",
-      imp.includes("alcance") ? `<span class="pill a">${IC_TARGET}Mayor alcance</span>` : ""
-    ].join("");
-    const ai = p
-      ? `<button class="ai ready" data-id="${esc(i.id)}"><span class="rule"></span><span><small>Propuesta IA · siguiente nivel</small>${esc(p.titulo || "Ver cómo llevarlo al siguiente nivel")} →</span></button>`
-      : `<div class="ai wait"><i></i>La IA está analizando tu proyecto…</div>`;
-    return `<article class="drop">
-      <div class="who"><div class="avatar">${esc(initials(i.nombre))}</div><div><div class="name">${esc(i.nombre)}</div><div class="area">${esc(i.area)}</div></div></div>
-      <h3>${esc(i.proyecto)}</h3>
-      <div class="desc">${esc(i.descripcion)}</div>
-      <div class="pills">${pills}</div>
-      ${ai}
-    </article>`;
-  }).join("");
-  $("#wall").querySelectorAll(".ai.ready").forEach(b=> b.onclick = ()=> openProp(b.dataset.id));
 }
 
 function animateNum(el, to){
@@ -393,35 +350,9 @@ function animateNum(el, to){
   requestAnimationFrame(tick);
 }
 
-/* ---------- propuesta ---------- */
-function openProp(id){
-  const i = items.find(x=> String(x.id)===String(id)); if(!i) return;
-  const p = parseProp(i.propuesta) || {};
-  const list = arr => (arr||[]).map(x=>`<li>${esc(x)}</li>`).join("");
-  $("#propBox").innerHTML = `
-    <div class="kicker">Propuesta de la IA para ${esc(i.nombre)}</div>
-    <h2>${esc(p.titulo || i.proyecto)}</h2>
-    <p class="help">${esc(i.area)} · ${esc(i.proyecto)}</p>
-    ${p.hoy ? `<div class="block"><h4>Hoy</h4><p>${esc(p.hoy)}</p></div>`:""}
-    ${p.conIA ? `<div class="block"><h4>El siguiente nivel con IA</h4><p>${esc(p.conIA)}</p></div>`:""}
-    ${p.pasos ? `<div class="block"><h4>Cómo construirlo</h4><ol>${list(p.pasos)}</ol></div>`:""}
-    ${p.herramientas ? `<div class="block"><h4>Herramientas</h4><div class="pills">${(p.herramientas||[]).map(h=>`<span class="pill">${esc(h)}</span>`).join("")}</div></div>`:""}
-    ${p.impacto ? `<div class="block"><h4>Impacto estimado</h4><p>${esc(p.impacto)}</p></div>`:""}
-    <div class="meters">
-      <div class="meter"><small>Esfuerzo</small><b class="lv-${esc(p.esfuerzo)}">${esc(p.esfuerzo||"—")}</b></div>
-      <div class="meter"><small>Riesgo de datos</small><b class="lv-${esc(p.riesgoDatos)}">${esc(p.riesgoDatos||"—")}</b></div>
-      <div class="meter"><small>Ahorro estimado</small><b>${esc(p.horasEstimadas||i.horasMes||"—")}${(p.horasEstimadas||i.horasMes)?" h/mes":""}</b></div>
-    </div>
-    ${p.porQueLicencia ? `<div class="lic"><span class="rule"></span><span><b>Por qué con licencia corporativa:</b> ${esc(p.porQueLicencia)}</span></div>`:""}
-  `;
-  $("#propModal").classList.remove("hidden");
-}
-$("#closeProp").onclick = ()=> $("#propModal").classList.add("hidden");
-$("#propModal").onclick = e=>{ if(e.target.id==="propModal") $("#propModal").classList.add("hidden"); };
-
 /* ---------- wizard ---------- */
 let st = 0, f = {};
-function resetForm(){ f = {nombre:"", area:"", proyecto:"", descripcion:"", impacto:[], horasMes:10, meta:""}; st = 0; }
+function resetForm(){ f = {nombre:"", area:"", proyecto:"", descripcion:"", impacto:[], horasMes:10, meta:"", innovacion:""}; st = 0; }
 function needsDetails(){ return f.impacto.length>0; }
 function setProg(){ $("#prog").querySelectorAll("span").forEach((s,k)=> s.classList.toggle("on", k<=st)); }
 
@@ -431,7 +362,7 @@ const steps = [
     <div class="step">
       <div class="kicker">Paso 1 de 5 · ¿Quién eres?</div>
       <h2>Empecemos por ti</h2>
-      <p class="help">Tu nombre aparecerá en tu gota del muro.</p>
+      <p class="help">Así sabremos de quién es cada gota.</p>
       <label class="l">Nombre completo</label>
       <input type="text" id="fNombre" value="${esc(f.nombre)}" autocomplete="name">
       <label class="l">¿En qué dirección trabajas?</label>
@@ -455,10 +386,11 @@ const steps = [
     <div class="step">
       <div class="kicker">Paso 3 de 5 · El impacto</div>
       <h2>¿Qué ganarías con este proyecto?</h2>
-      <p class="help">Puedes elegir una o las dos.</p>
+      <p class="help">Puedes elegir una o varias.</p>
       <div class="big">
         <button class="bigopt ${f.impacto.includes("tiempo")?"sel":""}" data-imp="tiempo"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Optimizar tiempo</b><span>Hacer más rápido algo que ya hago y liberar horas para trabajo de más valor.</span></button>
         <button class="bigopt ${f.impacto.includes("alcance")?"sel":""}" data-imp="alcance"><div class="tile o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div><b>Mayor alcance y profundidad</b><span>Llegar más lejos: análisis más profundos, más cobertura, cosas que hoy no alcanzo a hacer.</span></button>
+        <button class="bigopt ${f.impacto.includes("innovacion")?"sel":""}" data-imp="innovacion"><div class="tile f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V17h5v-1.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></div><b>Innovación</b><span>Crear algo nuevo: un servicio, una herramienta o una forma de trabajar que hoy no existe.</span></button>
       </div>
       <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn prim" id="next" ${needsDetails()?"":"disabled"}>Continuar →</button></div>
     </div>`,
@@ -466,7 +398,7 @@ const steps = [
   () => `
     <div class="step">
       <div class="kicker">Paso 4 de 5 · Ponle números y metas</div>
-      <h2>${f.impacto.length===2?"Cuantifiquemos el impacto":f.impacto.includes("tiempo")?"¿Cuánto tiempo ganarías?":"¿A dónde quieres llegar?"}</h2>
+      <h2>${f.impacto.length>1?"Cuéntanos más del impacto":f.impacto.includes("tiempo")?"¿Cuánto tiempo ganarías?":f.impacto.includes("alcance")?"¿A dónde quieres llegar?":"¿Qué quieres innovar?"}</h2>
       ${f.impacto.includes("tiempo") ? `
         <label class="l">¿Cuántas horas al mes crees que te ahorrarías?</label>
         <div class="slider">
@@ -477,6 +409,9 @@ const steps = [
       ${f.impacto.includes("alcance") ? `
         <label class="l">¿Cuál es la meta u objetivo al que quisieras llegar?</label>
         <textarea id="fMeta" placeholder="Ej: Poder analizar el 100% de los contratos y no solo una muestra, y detectar riesgos antes de que se materialicen.">${esc(f.meta)}</textarea>` : ""}
+      ${f.impacto.includes("innovacion") ? `
+        <label class="l">¿Qué quisieras crear o transformar que hoy no existe?</label>
+        <textarea id="fInnov" placeholder="Ej: Un asistente que responda las preguntas de las comunidades sobre el Proyecto con información oficial y actualizada.">${esc(f.innovacion)}</textarea>` : ""}
       <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn prim" id="next">Continuar →</button></div>
     </div>`,
   // 4 — revisión
@@ -489,6 +424,7 @@ const steps = [
         <dt>Proyecto</dt><dd><b>${esc(f.proyecto)}</b><br>${esc(f.descripcion)}</dd>
         ${f.impacto.includes("tiempo")?`<dt>Tiempo que ganarías</dt><dd>${esc(f.horasMes)} horas al mes</dd>`:""}
         ${f.impacto.includes("alcance")?`<dt>Meta de alcance</dt><dd>${esc(f.meta||"—")}</dd>`:""}
+        ${f.impacto.includes("innovacion")?`<dt>Innovación</dt><dd>${esc(f.innovacion||"—")}</dd>`:""}
       </dl>
       <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn go" id="submit">Soltar mi gota al embalse</button></div>
     </div>`
@@ -525,6 +461,7 @@ function showStep(){
     const r = $("#fHoras"), m = $("#fMeta");
     if(r){ $("#hEq").textContent = equiv(f.horasMes); r.oninput = ()=>{ f.horasMes = Number(r.value); $("#hVal").textContent = r.value; $("#hEq").textContent = equiv(f.horasMes); }; }
     if(m){ m.oninput = ()=>{ f.meta = m.value; }; }
+    const ni = $("#fInnov"); if(ni){ ni.oninput = ()=>{ f.innovacion = ni.value; }; }
   }
   if(nx) nx.onclick = ()=>{ st++; showStep(); };
   const sb = $("#submit");
@@ -534,7 +471,8 @@ function showStep(){
       nombre: f.nombre.trim(), area: f.area, proyecto: f.proyecto.trim(), descripcion: f.descripcion.trim(),
       impacto: f.impacto.join(" + "),
       horasMes: f.impacto.includes("tiempo") ? f.horasMes : 0,
-      meta: f.impacto.includes("alcance") ? f.meta.trim() : ""
+      meta: f.impacto.includes("alcance") ? f.meta.trim() : "",
+      innovacion: f.impacto.includes("innovacion") ? f.innovacion.trim() : ""
     };
     const ok = await send(rec);
     if(!ok){ sb.disabled=false; sb.textContent="Reintentar"; alertBox("No pudimos guardar tu gota. Revisa tu conexión e inténtalo de nuevo."); return; }
@@ -550,11 +488,11 @@ function showDone(){
       <svg class="bigdrop" viewBox="0 0 90 120"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb748"/><stop offset="1" stop-color="#3361e2"/></linearGradient></defs><path d="M45 4 C45 4 8 52 8 78 a37 37 0 0 0 74 0 C82 52 45 4 45 4Z" fill="url(#dg)"/><ellipse cx="32" cy="74" rx="7" ry="12" fill="#fff" opacity=".45"/></svg>
       <div class="kicker">Gota sumada</div>
       <h2>Tu proyecto ya está en el embalse</h2>
-      <p class="help">La IA está analizando tu proyecto. En un rato verás en el muro tu propuesta de <b>siguiente nivel</b>: cómo hacerlo con IA, cómo construirlo y el impacto estimado.</p>
-      <div class="nav" style="justify-content:center"><button class="btn ghost" id="again">Sumar otro proyecto</button><button class="btn prim" id="toWall">Ver el muro</button></div>
+      <p class="help">Gracias por sumar tu gota. Tu proyecto será analizado con inteligencia artificial para proponer cómo llevarlo al <b>siguiente nivel</b>.</p>
+      <div class="nav" style="justify-content:center"><button class="btn ghost" id="again">Sumar otro proyecto</button><button class="btn prim" id="toWall">Listo</button></div>
     </div>`;
   $("#again").onclick = ()=>{ resetForm(); showStep(); };
-  $("#toWall").onclick = ()=>{ closeWiz(); dropAnim(); setTimeout(()=> $("#muro").scrollIntoView({behavior:"smooth"}), 1300); };
+  $("#toWall").onclick = ()=>{ closeWiz(); dropAnim(); };
   load();
 }
 function dropAnim(){
