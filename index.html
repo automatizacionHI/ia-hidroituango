@@ -448,7 +448,6 @@ const steps = [
       <input type="text" id="fProyecto" maxlength="90" placeholder="Ej: Informe mensual de gestión para Junta" value="${esc(f.proyecto)}">
       <label class="l">Cuéntanos en qué consiste y cómo lo haces hoy</label>
       <textarea id="fDesc" placeholder="Ej: Cada mes consolido información de 5 áreas en Excel, la reviso y armo un informe en Word. Me toma casi una semana...">${esc(f.descripcion)}</textarea>
-      <div class="note">${IC_LOCK}<span>Describe el proyecto en términos generales, <b>sin datos confidenciales</b> (cifras reservadas, nombres de terceros, información contractual). Justamente esto es lo que protegerá la licencia corporativa.</span></div>
       <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn prim" id="next" ${f.proyecto.trim()&&f.descripcion.trim().length>=15?"":"disabled"}>Continuar →</button></div>
     </div>`,
   // 2 — tipo de impacto
