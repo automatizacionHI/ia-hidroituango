@@ -433,7 +433,7 @@ const steps = [
       <h2>Empecemos por ti</h2>
       <p class="help">Tu nombre aparecerá en tu gota del muro.</p>
       <label class="l">Nombre completo</label>
-      <input type="text" id="fNombre" placeholder="Ej: María Fernanda Restrepo" value="${esc(f.nombre)}" autocomplete="name">
+      <input type="text" id="fNombre" value="${esc(f.nombre)}" autocomplete="name">
       <label class="l">¿En qué dirección trabajas?</label>
       <div class="areas">${AREAS.map(a=>`<button class="opt ${f.area===a?"sel":""}" data-area="${esc(a)}">${esc(a)}</button>`).join("")}</div>
       <div class="nav"><span></span><button class="btn prim" id="next" ${f.nombre.trim()&&f.area?"":"disabled"}>Continuar →</button></div>
