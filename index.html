@@ -33,8 +33,18 @@ button{font-family:inherit;cursor:pointer}
 .hero-copy h1 span{font-weight:400}
 .hero-copy p{margin-top:18px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:620px}
 .hero-copy p b{color:var(--energia)}
-.cta{margin-top:28px;display:inline-flex;align-items:center;gap:12px;background:var(--energia);color:var(--ingenieria);border:none;border-radius:999px;padding:17px 30px;font-size:17px;font-weight:700;transition:transform .2s}
-.cta:hover{transform:translateY(-2px)}
+.cta{position:relative;margin-top:30px;display:inline-flex;align-items:center;gap:16px;background:var(--energia);color:var(--ingenieria);border:4px solid #fff;border-radius:999px;padding:14px 30px 14px 14px;text-align:left;transition:transform .2s, background .2s;animation:ctaPulse 2.2s ease-out infinite}
+.cta:hover{transform:translateY(-3px) scale(1.02);background:#2bd156}
+.cta-ic{width:56px;height:56px;border-radius:50%;background:var(--ingenieria);color:var(--energia);display:grid;place-items:center;flex:none}
+.cta-ic svg{width:28px;height:28px}
+.cta-tx b{display:block;font-size:clamp(19px,1.9vw,24px);font-weight:700;line-height:1.1}
+.cta-tx small{display:block;font-size:14px;font-weight:700;margin-top:4px;opacity:.85}
+.cta-ar{width:30px;height:30px;flex:none;animation:ctaArrow 1.2s ease-in-out infinite}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(31,183,72,.75)}70%{box-shadow:0 0 0 22px rgba(31,183,72,0)}100%{box-shadow:0 0 0 0 rgba(31,183,72,0)}}
+@keyframes ctaArrow{50%{transform:translateX(6px)}}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--energia);color:var(--ingenieria);border:4px solid #fff;border-radius:999px;padding:14px 24px;font-size:17px;font-weight:700;animation:ctaPulse 2.2s ease-out infinite;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fab.show{transform:none}
+.fab svg{width:22px;height:22px}
 .stats{position:relative;z-index:5;display:flex;gap:18px;flex-wrap:wrap;padding:30px 6vw 0}
 .stat{background:var(--futuro);border:var(--stroke) solid var(--ingenieria);border-radius:var(--r);padding:16px 24px;min-width:170px}
 .stat b{display:block;font-size:34px;font-weight:700;line-height:1.1}
@@ -159,9 +169,11 @@ input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--energia);heigh
 footer{background:var(--ingenieria);color:#fff;padding:28px 6vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
 footer img{height:38px}
 
-body.muro .cta, body.muro .hero-copy p{display:none}
+body.muro .cta, body.muro .fab, body.muro .hero-copy p{display:none}
 
 @media (max-width:640px){
+  .cta{width:100%;padding-right:20px}
+  .fab{left:16px;right:16px;bottom:16px;justify-content:center}
   .levelbadge{top:auto;bottom:18px;left:6vw;right:auto;text-align:left}
   .big{grid-template-columns:1fr}
   .stat{min-width:0;flex:1 1 40%;padding:12px 16px}
@@ -185,7 +197,11 @@ body.muro .cta, body.muro .hero-copy p{display:none}
     <div class="kicker">Proyecto de licencias corporativas de IA</div>
     <h1>El embalse <span>de ideas</span></h1>
     <p>Cada proyecto que el equipo quiere trabajar con inteligencia artificial es una gota. Entre todos llenamos el embalse y encendemos las turbinas de la transformación digital. Suma tu gota y <b>la IA te propondrá cómo llevarlo al siguiente nivel.</b></p>
-    <button class="cta" id="openWizard"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-7 8.2-7 13a7 7 0 0 0 14 0c0-4.8-7-13-7-13z"/></svg>Sumar mi gota</button>
+    <button class="cta" id="openWizard" aria-label="Registrar mi proyecto de IA">
+      <span class="cta-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-7 8.2-7 13a7 7 0 0 0 14 0c0-4.8-7-13-7-13z"/></svg></span>
+      <span class="cta-tx"><b>Registrar mi proyecto de IA</b><small>Toma 2 minutos · 4 preguntas</small></span>
+      <svg class="cta-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
   </div>
   <div class="stats">
     <div class="stat e"><b id="sDrops">0</b><small>gotas · proyectos</small></div>
@@ -244,6 +260,8 @@ body.muro .cta, body.muro .hero-copy p{display:none}
 </section>
 
 <footer><span>Coordinación de Planeación Estratégica y Sostenibilidad · Proyecto de transformación digital con inteligencia artificial</span><img src="logo-reverso.png" alt="Sociedad Hidroituango"></footer>
+
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-7 8.2-7 13a7 7 0 0 0 14 0c0-4.8-7-13-7-13z"/></svg>Registrar mi proyecto de IA</button>
 
 <!-- ================= WIZARD ================= -->
 <div class="overlay hidden" id="wiz">
@@ -549,6 +567,8 @@ function dropAnim(){
 function openWiz(){ resetForm(); $("#wiz").classList.remove("hidden"); showStep(); }
 function closeWiz(){ $("#wiz").classList.add("hidden"); }
 $("#openWizard").onclick = openWiz;
+$("#fab").onclick = openWiz;
+new IntersectionObserver(([e])=> $("#fab").classList.toggle("show", !e.isIntersecting)).observe($("#openWizard"));
 $("#closeWiz").onclick = closeWiz;
 
 /* ---------- arranque ---------- */
