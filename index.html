@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Embalse de Ideas · IA en Hidroituango</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta oficial Sociedad Hidroituango */
+  --energia:#1fb748; --territorio:#0c6605; --futuro:#3361e2; --ingenieria:#043e54; --oro:#ddae2a; --gris:#6b6b6b; --blanco:#fff;
+  --ink:#043e54; --muted:#5f6f78; --line:#d5e0e6; --panel:#043e54;
+  --r:28px; --rs:16px; --stroke:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:Raleway,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
+
+/* ---------- HERO (tema oscuro: foto B/N + velo Azul Ingeniería) ---------- */
+.hero{position:relative;min-height:100vh;padding-bottom:30vh;color:#fff;overflow:hidden;display:flex;flex-direction:column;background:var(--ingenieria)}
+.hero-photo{position:absolute;inset:0;background:url(presa-bn.jpg) center/cover no-repeat;filter:grayscale(1)}
+.hero-veil{position:absolute;inset:0;background:rgba(4,62,84,.86)}
+.hero-strip{position:absolute;inset:0;background:linear-gradient(90deg,var(--energia) 0,transparent 6vw);opacity:.9;pointer-events:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:28px 6vw;position:relative;z-index:5}
+.topbar img{height:46px;display:block}
+.tag{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero-copy{position:relative;z-index:5;padding:3vh 6vw 0;max-width:820px}
+.hero-copy .kicker{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--energia)}
+.hero-copy h1{margin-top:10px;font-size:clamp(40px,6.4vw,92px);line-height:.98;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.hero-copy h1 span{font-weight:400}
+.hero-copy p{margin-top:18px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:620px}
+.hero-copy p b{color:var(--energia)}
+.cta{margin-top:28px;display:inline-flex;align-items:center;gap:12px;background:var(--energia);color:var(--ingenieria);border:none;border-radius:999px;padding:17px 30px;font-size:17px;font-weight:700;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.stats{position:relative;z-index:5;display:flex;gap:18px;flex-wrap:wrap;padding:30px 6vw 0}
+.stat{background:var(--futuro);border:var(--stroke) solid var(--ingenieria);border-radius:var(--r);padding:16px 24px;min-width:170px}
+.stat b{display:block;font-size:34px;font-weight:700;line-height:1.1}
+.stat small{display:block;margin-top:4px;font-size:13px;line-height:1.25}
+.stat.e{background:var(--energia);color:var(--ingenieria)}
+.stat.o{background:var(--ingenieria);border-color:var(--oro)}
+.stat.o b{color:var(--oro)}
+.scene{position:absolute;inset:auto 0 0 0;height:42%;z-index:2;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.levelbadge{position:absolute;right:6vw;top:100px;z-index:6;text-align:right}
+.levelbadge b{font-size:clamp(56px,7vw,104px);font-weight:700;display:block;line-height:1;color:var(--energia)}
+.levelbadge small{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.wave{animation:wave 7s linear infinite}
+.wave2{animation:wave 11s linear infinite reverse}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.turbine{transform-box:fill-box;transform-origin:center;transition:color .6s}
+.turbine.on{animation:spin 1.6s linear infinite;color:var(--energia)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lamp{transition:fill .8s}
+.lamp.on{fill:var(--oro)}
+#water{transition:transform 2.5s cubic-bezier(.2,.8,.2,1)}
+.falling{position:absolute;z-index:20;left:50%;top:-60px;width:34px;height:46px;transform:translateX(-50%);animation:fall 1.4s cubic-bezier(.55,0,.9,.5) forwards}
+@keyframes fall{to{top:72%;opacity:0}}
+
+/* ---------- BANDA DE MARCA ---------- */
+.band{display:block;width:100%;height:56px;background:#fff}
+
+/* ---------- MURO (tema claro: foto B/N + velo blanco) ---------- */
+.section{position:relative;padding:40px 6vw 64px;overflow:hidden}
+.section-bg{position:absolute;inset:0;background:url(embalse-bn.jpg) center/cover no-repeat;filter:grayscale(1)}
+.section-veil{position:absolute;inset:0;background:rgba(255,255,255,.9)}
+.section > *:not(.section-bg):not(.section-veil){position:relative;z-index:1}
+.section h2{font-size:clamp(28px,3.4vw,48px);font-weight:700;color:var(--futuro);text-transform:uppercase;letter-spacing:.01em}
+.section .sub{color:var(--ink);margin-top:8px;font-size:17px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.chip{border:2px solid var(--futuro);background:#fff;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--futuro)}
+.chip.active{background:var(--futuro);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.drop{background:#fff;border-radius:var(--r);padding:24px;border:var(--stroke) solid var(--futuro);display:flex;flex-direction:column;gap:12px;animation:pop .5s ease both}
+@keyframes pop{from{transform:translateY(14px);opacity:0}}
+.drop .who{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--territorio);border:3px solid var(--energia);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.drop .name{font-weight:700;font-size:15px}
+.drop .area{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.drop h3{font-size:19px;line-height:1.25;color:var(--futuro)}
+.drop .desc{font-size:14.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 12px;border:2px solid var(--futuro);color:var(--futuro);background:#fff}
+.pill.t{border-color:var(--territorio);color:var(--territorio)}
+.pill.a{border-color:var(--oro);color:#8a6a0f}
+.ai{margin-top:auto;border-radius:var(--rs);padding:14px 16px;font-size:14px;font-weight:700}
+.ai.wait{background:#eef3f5;color:var(--ink);display:flex;align-items:center;gap:12px;font-weight:400}
+.ai.wait i{width:10px;height:10px;border-radius:50%;background:var(--energia);animation:pulse 1.2s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
+.ai.ready{background:var(--panel);color:#fff;border:none;text-align:left;width:100%;display:flex;gap:14px;align-items:stretch}
+.ai.ready .rule{width:5px;border-radius:3px;background:var(--energia);flex:none}
+.ai.ready small{display:block;color:var(--energia);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.empty{padding:44px;text-align:center;border:var(--stroke) dashed var(--futuro);border-radius:var(--r);background:#fff;font-size:16px}
+
+/* ---------- WIZARD ---------- */
+.overlay{position:fixed;inset:0;background:rgba(4,62,84,.82);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.panel{background:#fff;border-radius:var(--r);width:min(660px,100%);max-height:94vh;overflow:auto;border:var(--stroke) solid var(--futuro);position:relative}
+.panel-head{padding:24px 28px 0;display:flex;justify-content:space-between;align-items:center}
+.progress{display:flex;gap:8px;flex:1;margin-right:16px}
+.progress span{height:8px;flex:1;border-radius:4px;background:var(--line);transition:background .3s}
+.progress span.on{background:var(--energia)}
+.x{background:none;border:none;font-size:28px;color:var(--ink);line-height:1}
+.step{padding:22px 28px 28px;animation:slide .35s ease}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.step .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--territorio)}
+.step h2{font-size:27px;line-height:1.2;margin:8px 0 8px;color:var(--futuro)}
+.step p.help{font-size:15px;line-height:1.5;margin-bottom:18px}
+label.l{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:var(--rs);padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border .2s;background:#fff}
+input[type=text]:focus,textarea:focus{border-color:var(--futuro)}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:var(--rs);padding:12px 14px;font-size:14px;font-weight:700;text-align:left;color:var(--ink);transition:all .15s}
+.opt.sel{border-color:var(--futuro);background:var(--futuro);color:#fff}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bigopt{border:var(--stroke) solid var(--line);border-radius:var(--r);background:#fff;padding:22px 18px;text-align:left;transition:all .15s;color:var(--ink)}
+.bigopt .tile{width:56px;height:56px;border-radius:var(--rs);background:var(--energia);display:grid;place-items:center;color:#fff}
+.bigopt .tile.o{background:var(--oro)}
+.bigopt .tile svg{width:30px;height:30px}
+.bigopt b{display:block;font-size:17px;margin-top:14px;color:var(--futuro)}
+.bigopt span{display:block;font-size:14px;margin-top:6px;line-height:1.4}
+.bigopt.sel{border-color:var(--futuro);background:#eef2fd}
+.note{background:#fff;border:2px solid var(--oro);border-radius:var(--rs);padding:12px 16px;font-size:13.5px;line-height:1.45;margin-top:16px;display:flex;gap:10px}
+.note .ico{color:#8a6a0f;margin-top:2px}
+.slider .val{font-size:60px;font-weight:700;color:var(--futuro);line-height:1}
+.slider .val small{font-size:17px;color:var(--ink);font-weight:400}
+input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--energia);height:8px}
+.equiv{font-size:14px;color:var(--muted)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.btn{border:none;border-radius:999px;padding:15px 26px;font-weight:700;font-size:15.5px}
+.btn.prim{background:var(--futuro);color:#fff}
+.btn.prim:disabled{opacity:.35;cursor:not-allowed}
+.btn.go{background:var(--energia);color:var(--ingenieria)}
+.btn.ghost{background:#fff;color:var(--ingenieria);border:2px solid var(--line)}
+.review{border:2px solid var(--line);border-radius:var(--rs);padding:18px 20px;font-size:15px;line-height:1.55}
+.review dt{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--territorio);margin-top:12px}
+.review dt:first-child{margin-top:0}
+.done{text-align:center;padding:40px 30px}
+.done .bigdrop{width:90px;height:120px;margin:0 auto 12px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* ---------- PROPUESTA ---------- */
+.prop h2{font-size:24px}
+.prop .block{margin-top:18px}
+.prop .block h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--territorio);margin-bottom:6px}
+.prop .block p,.prop li{font-size:15px;line-height:1.55}
+.prop ol{padding-left:22px}
+.prop .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.meter{background:var(--panel);color:#fff;border-radius:var(--rs);padding:14px}
+.meter small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.85}
+.meter b{display:block;font-size:18px;margin-top:4px;color:var(--energia)}
+.meter b.lv-Medio{color:var(--oro)} .meter b.lv-Alto{color:#ff8a7a}
+.lic{margin-top:18px;background:var(--panel);color:#fff;border-radius:var(--rs);padding:16px 18px;display:flex;gap:14px;font-size:14.5px;line-height:1.5}
+.lic .rule{width:5px;border-radius:3px;background:var(--energia);flex:none}
+.lic b{color:var(--energia)}
+
+footer{background:var(--ingenieria);color:#fff;padding:28px 6vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
+footer img{height:38px}
+
+body.muro .cta, body.muro .hero-copy p{display:none}
+
+@media (max-width:640px){
+  .levelbadge{top:auto;bottom:18px;left:6vw;right:auto;text-align:left}
+  .big{grid-template-columns:1fr}
+  .stat{min-width:0;flex:1 1 40%;padding:12px 16px}
+  .stat b{font-size:24px}
+  .prop .meters{grid-template-columns:1fr}
+  .topbar img{height:36px}
+  .tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="hero">
+  <div class="hero-photo"></div><div class="hero-veil"></div><div class="hero-strip"></div>
+  <div class="topbar">
+    <img src="logo-reverso.png" alt="Sociedad Hidroituango">
+    <div class="tag">Transformación digital · Inteligencia artificial</div>
+  </div>
+  <div class="hero-copy">
+    <div class="kicker">Proyecto de licencias corporativas de IA</div>
+    <h1>El embalse <span>de ideas</span></h1>
+    <p>Cada proyecto que el equipo quiere trabajar con inteligencia artificial es una gota. Entre todos llenamos el embalse y encendemos las turbinas de la transformación digital. Suma tu gota y <b>la IA te propondrá cómo llevarlo al siguiente nivel.</b></p>
+    <button class="cta" id="openWizard"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-7 8.2-7 13a7 7 0 0 0 14 0c0-4.8-7-13-7-13z"/></svg>Sumar mi gota</button>
+  </div>
+  <div class="stats">
+    <div class="stat e"><b id="sDrops">0</b><small>gotas · proyectos</small></div>
+    <div class="stat"><b id="sHours">0</b><small>horas al mes que liberaríamos</small></div>
+    <div class="stat"><b id="sAreas">0</b><small>áreas participando</small></div>
+  </div>
+
+  <div class="scene">
+    <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3361e2" stop-opacity=".95"/><stop offset="1" stop-color="#043e54" stop-opacity=".95"/>
+        </linearGradient>
+        <clipPath id="basin"><rect x="0" y="236" width="1185" height="364"/></clipPath>
+      </defs>
+      <path d="M0 330 L140 210 L260 280 L420 150 L560 260 L700 190 L860 300 L1000 220 L1180 320 L1300 240 L1460 300 L1600 230" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".55"/>
+      <g clip-path="url(#basin)">
+        <g id="water" style="transform:translateY(390px)">
+          <rect x="0" y="210" width="1200" height="400" fill="url(#gWater)"/>
+          <g class="wave"><path d="M0 210 Q50 196 100 210 T200 210 T300 210 T400 210 T500 210 T600 210 T700 210 T800 210 T900 210 T1000 210 T1100 210 T1200 210 T1300 210 T1400 210 T1500 210 T1600 210 T1700 210 T1800 210 T1900 210 T2000 210 T2100 210 T2200 210 T2300 210 T2400 210 V240 H0Z" fill="#1fb748" opacity=".9"/></g>
+          <g class="wave2"><path fill-opacity=".9" d="M0 214 Q70 200 140 214 T280 214 T420 214 T560 214 T700 214 T840 214 T980 214 T1120 214 T1260 214 T1400 214 T1540 214 T1680 214 T1820 214 T1960 214 T2100 214 T2240 214 T2380 214 V250 H0Z" fill="#ffffff" opacity=".35"/></g>
+        </g>
+      </g>
+      <path d="M0 600 L0 360 C120 350 220 390 300 420 C380 450 420 520 520 600Z" fill="#043e54" stroke="#fff" stroke-width="3"/>
+      <path d="M1160 250 L1220 250 L1300 600 L1120 600 Z" fill="#043e54" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <polyline points="1168,300 1206,330 1150,370 1222,410 1140,455 1238,500 1130,550 1254,595" fill="none" stroke="#1fb748" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g>
+        <circle class="lamp" id="lamp0" cx="1168" cy="244" r="4" fill="#3a5f72"/>
+        <circle class="lamp" id="lamp1" cx="1184" cy="244" r="4" fill="#3a5f72"/>
+        <circle class="lamp" id="lamp2" cx="1200" cy="244" r="4" fill="#3a5f72"/>
+        <circle class="lamp" id="lamp3" cx="1214" cy="244" r="4" fill="#3a5f72"/>
+      </g>
+      <rect x="1310" y="478" width="280" height="86" rx="28" fill="#043e54" stroke="#fff" stroke-width="4"/>
+      <g id="turbines">
+        <g transform="translate(1350 520)"><g class="turbine" style="color:#fff" id="t0"><circle r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0-18 L5 0 L0 18 L-5 0Z M-18 0 L0 5 L18 0 L0 -5Z" fill="currentColor"/></g></g>
+        <g transform="translate(1416 520)"><g class="turbine" style="color:#fff" id="t1"><circle r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0-18 L5 0 L0 18 L-5 0Z M-18 0 L0 5 L18 0 L0 -5Z" fill="currentColor"/></g></g>
+        <g transform="translate(1482 520)"><g class="turbine" style="color:#fff" id="t2"><circle r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0-18 L5 0 L0 18 L-5 0Z M-18 0 L0 5 L18 0 L0 -5Z" fill="currentColor"/></g></g>
+        <g transform="translate(1548 520)"><g class="turbine" style="color:#fff" id="t3"><circle r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0-18 L5 0 L0 18 L-5 0Z M-18 0 L0 5 L18 0 L0 -5Z" fill="currentColor"/></g></g>
+      </g>
+    </svg>
+  </div>
+  <div class="levelbadge"><b id="lvl">0%</b><small id="lvlTxt">nivel del embalse · meta 40 gotas</small></div>
+</header>
+
+<!-- ================= MURO ================= -->
+<svg class="band" viewBox="0 0 1600 56" preserveAspectRatio="none" aria-hidden="true">
+  <rect x="0" y="8" width="420" height="18" rx="9" fill="#1fb748"/><rect x="432" y="8" width="520" height="18" rx="9" fill="#043e54"/><rect x="964" y="8" width="300" height="18" rx="9" fill="#3361e2"/><rect x="1276" y="8" width="324" height="18" rx="9" fill="#0c6605"/>
+  <rect x="0" y="32" width="240" height="18" rx="9" fill="#0c6605"/><rect x="252" y="32" width="640" height="18" rx="9" fill="#3361e2"/><rect x="904" y="32" width="400" height="18" rx="9" fill="#ddae2a"/><rect x="1316" y="32" width="284" height="18" rx="9" fill="#1fb748"/>
+</svg>
+<section class="section" id="muro">
+  <div class="section-bg"></div><div class="section-veil"></div>
+  <h2>El muro de gotas</h2>
+  <p class="sub">Los proyectos del equipo y lo que la IA propone para llevarlos al siguiente nivel.</p>
+  <div class="filters" id="filters"></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<footer><span>Coordinación de Planeación Estratégica y Sostenibilidad · Proyecto de transformación digital con inteligencia artificial</span><img src="logo-reverso.png" alt="Sociedad Hidroituango"></footer>
+
+<!-- ================= WIZARD ================= -->
+<div class="overlay hidden" id="wiz">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="progress" id="prog"><span></span><span></span><span></span><span></span><span></span></div>
+      <button class="x" id="closeWiz" aria-label="Cerrar">×</button>
+    </div>
+    <div id="stepBox"></div>
+  </div>
+</div>
+
+<!-- ================= PROPUESTA ================= -->
+<div class="overlay hidden" id="propModal">
+  <div class="panel">
+    <div class="panel-head"><div></div><button class="x" id="closeProp" aria-label="Cerrar">×</button></div>
+    <div class="step prop" id="propBox"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN
+   ========================================================= */
+const API_URL = "https://script.google.com/macros/s/AKfycbzoRl0wPFficL4YRU1t3e_5fljNId8WTVXRcUtwaac9zAyB0xZVItqFk0FN2XaxXeJ9/exec";            // URL del Web App de Google Apps Script
+const META_GOTAS = 40;         // gotas para llenar el embalse
+const IC_CLOCK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const IC_TARGET = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
+const IC_LOCK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const AREAS = [
+  "Gerencia General","Secretaría General","Dirección Financiera","Dirección Técnica",
+  "Planeación Estratégica y Sostenibilidad","Comunicaciones y Relacionamiento",
+  "Gestión Humana y Administrativa","Jurídica","Tecnología e Información","Otra área"
+];
+
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params = new URLSearchParams(location.search);
+if (params.get("modo") === "muro") document.body.classList.add("muro");
+
+let items = [];
+let filter = "Todas";
+
+/* ---------- datos ---------- */
+async function load(){
+  try{
+    if(!API_URL){ items = JSON.parse(localStorage.getItem("ia_demo")||"[]"); }
+    else{
+      const r = await fetch(API_URL + "?action=list&t=" + Date.now());
+      const j = await r.json();
+      if(j.ok) items = j.items || [];
+    }
+  }catch(e){ console.warn("No se pudo cargar", e); }
+  render();
+}
+async function send(rec){
+  if(!API_URL){
+    const arr = JSON.parse(localStorage.getItem("ia_demo")||"[]");
+    rec.id = "demo-" + Date.now(); rec.fecha = new Date().toISOString(); rec.propuesta = "";
+    arr.push(rec); localStorage.setItem("ia_demo", JSON.stringify(arr)); return true;
+  }
+  try{
+    await fetch(API_URL, {method:"POST", body: JSON.stringify({action:"add", ...rec})});
+    return true;
+  }catch(e){
+    // Apps Script a veces no deja leer la respuesta aunque sí guarda: intentamos de nuevo sin leer
+    try{ await fetch(API_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({action:"add",...rec})}); return true; }
+    catch(e2){ return false; }
+  }
+}
+
+/* ---------- render ---------- */
+function parseProp(p){ if(!p) return null; try{ return typeof p==="string" ? JSON.parse(p) : p; }catch(e){ return null; } }
+function initials(n){ return String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase(); }
+
+function render(){
+  // estadísticas
+  const hours = items.reduce((a,b)=> a + (Number(b.horasMes)||0), 0);
+  const areas = new Set(items.map(i=>i.area).filter(Boolean));
+  animateNum($("#sDrops"), items.length);
+  animateNum($("#sHours"), Math.round(hours));
+  animateNum($("#sAreas"), areas.size);
+
+  // nivel del embalse
+  const pct = Math.min(100, Math.round(items.length / META_GOTAS * 100));
+  $("#lvl").textContent = pct + "%";
+  $("#lvlTxt").textContent = pct >= 100 ? "embalse lleno · turbinas a toda máquina" : "nivel del embalse · meta " + META_GOTAS + " gotas";
+  const y = 360 - (pct/100) * 310;  // 360 = casi vacío, 50 = lleno hasta la cresta
+  $("#water").style.transform = `translateY(${y}px)`;
+  [25,50,75,100].forEach((th,i)=>{
+    $("#t"+i).classList.toggle("on", pct >= th);
+    $("#lamp"+i).classList.toggle("on", pct >= th);
+  });
+
+  // filtros
+  const allAreas = ["Todas", ...[...areas].sort()];
+  $("#filters").innerHTML = allAreas.map(a=>`<button class="chip ${a===filter?"active":""}" data-a="${esc(a)}">${esc(a)}</button>`).join("");
+  $("#filters").querySelectorAll(".chip").forEach(b=> b.onclick = ()=>{ filter = b.dataset.a; render(); });
+
+  // muro
+  const list = items.filter(i=> filter==="Todas" || i.area===filter).slice().reverse();
+  if(!list.length){ $("#wall").innerHTML = `<div class="empty">Aún no hay gotas aquí. Sé el primero en sumar tu proyecto.</div>`; return; }
+  $("#wall").innerHTML = list.map(i=>{
+    const p = parseProp(i.propuesta);
+    const imp = String(i.impacto||"");
+    const pills = [
+      imp.includes("tiempo") ? `<span class="pill t">${IC_CLOCK}${esc(i.horasMes||0)} h/mes</span>` : "",
+      imp.includes("alcance") ? `<span class="pill a">${IC_TARGET}Mayor alcance</span>` : ""
+    ].join("");
+    const ai = p
+      ? `<button class="ai ready" data-id="${esc(i.id)}"><span class="rule"></span><span><small>Propuesta IA · siguiente nivel</small>${esc(p.titulo || "Ver cómo llevarlo al siguiente nivel")} →</span></button>`
+      : `<div class="ai wait"><i></i>La IA está analizando tu proyecto…</div>`;
+    return `<article class="drop">
+      <div class="who"><div class="avatar">${esc(initials(i.nombre))}</div><div><div class="name">${esc(i.nombre)}</div><div class="area">${esc(i.area)}</div></div></div>
+      <h3>${esc(i.proyecto)}</h3>
+      <div class="desc">${esc(i.descripcion)}</div>
+      <div class="pills">${pills}</div>
+      ${ai}
+    </article>`;
+  }).join("");
+  $("#wall").querySelectorAll(".ai.ready").forEach(b=> b.onclick = ()=> openProp(b.dataset.id));
+}
+
+function animateNum(el, to){
+  const from = Number(el.dataset.v||0); el.dataset.v = to;
+  if(from===to){ el.textContent = to.toLocaleString("es-CO"); return; }
+  const t0 = performance.now(), d = 900;
+  const tick = t => { const k = Math.min(1,(t-t0)/d); el.textContent = Math.round(from + (to-from)*k).toLocaleString("es-CO"); if(k<1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- propuesta ---------- */
+function openProp(id){
+  const i = items.find(x=> String(x.id)===String(id)); if(!i) return;
+  const p = parseProp(i.propuesta) || {};
+  const list = arr => (arr||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#propBox").innerHTML = `
+    <div class="kicker">Propuesta de la IA para ${esc(i.nombre)}</div>
+    <h2>${esc(p.titulo || i.proyecto)}</h2>
+    <p class="help">${esc(i.area)} · ${esc(i.proyecto)}</p>
+    ${p.hoy ? `<div class="block"><h4>Hoy</h4><p>${esc(p.hoy)}</p></div>`:""}
+    ${p.conIA ? `<div class="block"><h4>El siguiente nivel con IA</h4><p>${esc(p.conIA)}</p></div>`:""}
+    ${p.pasos ? `<div class="block"><h4>Cómo construirlo</h4><ol>${list(p.pasos)}</ol></div>`:""}
+    ${p.herramientas ? `<div class="block"><h4>Herramientas</h4><div class="pills">${(p.herramientas||[]).map(h=>`<span class="pill">${esc(h)}</span>`).join("")}</div></div>`:""}
+    ${p.impacto ? `<div class="block"><h4>Impacto estimado</h4><p>${esc(p.impacto)}</p></div>`:""}
+    <div class="meters">
+      <div class="meter"><small>Esfuerzo</small><b class="lv-${esc(p.esfuerzo)}">${esc(p.esfuerzo||"—")}</b></div>
+      <div class="meter"><small>Riesgo de datos</small><b class="lv-${esc(p.riesgoDatos)}">${esc(p.riesgoDatos||"—")}</b></div>
+      <div class="meter"><small>Ahorro estimado</small><b>${esc(p.horasEstimadas||i.horasMes||"—")}${(p.horasEstimadas||i.horasMes)?" h/mes":""}</b></div>
+    </div>
+    ${p.porQueLicencia ? `<div class="lic"><span class="rule"></span><span><b>Por qué con licencia corporativa:</b> ${esc(p.porQueLicencia)}</span></div>`:""}
+  `;
+  $("#propModal").classList.remove("hidden");
+}
+$("#closeProp").onclick = ()=> $("#propModal").classList.add("hidden");
+$("#propModal").onclick = e=>{ if(e.target.id==="propModal") $("#propModal").classList.add("hidden"); };
+
+/* ---------- wizard ---------- */
+let st = 0, f = {};
+function resetForm(){ f = {nombre:"", area:"", proyecto:"", descripcion:"", impacto:[], horasMes:10, meta:""}; st = 0; }
+function needsDetails(){ return f.impacto.length>0; }
+function setProg(){ $("#prog").querySelectorAll("span").forEach((s,k)=> s.classList.toggle("on", k<=st)); }
+
+const steps = [
+  // 0 — quién eres
+  () => `
+    <div class="step">
+      <div class="kicker">Paso 1 de 5 · ¿Quién eres?</div>
+      <h2>Empecemos por ti</h2>
+      <p class="help">Tu nombre aparecerá en tu gota del muro.</p>
+      <label class="l">Nombre completo</label>
+      <input type="text" id="fNombre" placeholder="Ej: María Fernanda Restrepo" value="${esc(f.nombre)}" autocomplete="name">
+      <label class="l">¿En qué área trabajas?</label>
+      <div class="areas">${AREAS.map(a=>`<button class="opt ${f.area===a?"sel":""}" data-area="${esc(a)}">${esc(a)}</button>`).join("")}</div>
+      <div class="nav"><span></span><button class="btn prim" id="next" ${f.nombre.trim()&&f.area?"":"disabled"}>Continuar →</button></div>
+    </div>`,
+  // 1 — proyecto
+  () => `
+    <div class="step">
+      <div class="kicker">Paso 2 de 5 · Tu proyecto</div>
+      <h2>¿Qué proyecto de tu área te gustaría trabajar con IA?</h2>
+      <p class="help">Piensa en algo real de tu día a día: un informe que te toma horas, documentos que revisas, datos que consolidas, algo que quisieras hacer y hoy no alcanzas.</p>
+      <label class="l">Ponle un nombre corto</label>
+      <input type="text" id="fProyecto" maxlength="90" placeholder="Ej: Informe mensual de gestión para Junta" value="${esc(f.proyecto)}">
+      <label class="l">Cuéntanos en qué consiste y cómo lo haces hoy</label>
+      <textarea id="fDesc" placeholder="Ej: Cada mes consolido información de 5 áreas en Excel, la reviso y armo un informe en Word. Me toma casi una semana...">${esc(f.descripcion)}</textarea>
+      <div class="note">${IC_LOCK}<span>Describe el proyecto en términos generales, <b>sin datos confidenciales</b> (cifras reservadas, nombres de terceros, información contractual). Justamente esto es lo que protegerá la licencia corporativa.</span></div>
+      <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn prim" id="next" ${f.proyecto.trim()&&f.descripcion.trim().length>=15?"":"disabled"}>Continuar →</button></div>
+    </div>`,
+  // 2 — tipo de impacto
+  () => `
+    <div class="step">
+      <div class="kicker">Paso 3 de 5 · El impacto</div>
+      <h2>¿Qué ganarías con este proyecto?</h2>
+      <p class="help">Puedes elegir una o las dos.</p>
+      <div class="big">
+        <button class="bigopt ${f.impacto.includes("tiempo")?"sel":""}" data-imp="tiempo"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Optimizar tiempo</b><span>Hacer más rápido algo que ya hago y liberar horas para trabajo de más valor.</span></button>
+        <button class="bigopt ${f.impacto.includes("alcance")?"sel":""}" data-imp="alcance"><div class="tile o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div><b>Mayor alcance y profundidad</b><span>Llegar más lejos: análisis más profundos, más cobertura, cosas que hoy no alcanzo a hacer.</span></button>
+      </div>
+      <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn prim" id="next" ${needsDetails()?"":"disabled"}>Continuar →</button></div>
+    </div>`,
+  // 3 — detalles
+  () => `
+    <div class="step">
+      <div class="kicker">Paso 4 de 5 · Ponle números y metas</div>
+      <h2>${f.impacto.length===2?"Cuantifiquemos el impacto":f.impacto.includes("tiempo")?"¿Cuánto tiempo ganarías?":"¿A dónde quieres llegar?"}</h2>
+      ${f.impacto.includes("tiempo") ? `
+        <label class="l">¿Cuántas horas al mes crees que te ahorrarías?</label>
+        <div class="slider">
+          <div class="val"><span id="hVal">${f.horasMes}</span> <small>horas / mes</small></div>
+          <input type="range" id="fHoras" min="1" max="120" step="1" value="${f.horasMes}">
+          <div class="equiv" id="hEq"></div>
+        </div>` : ""}
+      ${f.impacto.includes("alcance") ? `
+        <label class="l">¿Cuál es la meta u objetivo al que quisieras llegar?</label>
+        <textarea id="fMeta" placeholder="Ej: Poder analizar el 100% de los contratos y no solo una muestra, y detectar riesgos antes de que se materialicen.">${esc(f.meta)}</textarea>` : ""}
+      <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn prim" id="next">Continuar →</button></div>
+    </div>`,
+  // 4 — revisión
+  () => `
+    <div class="step">
+      <div class="kicker">Paso 5 de 5 · Revisa tu gota</div>
+      <h2>Todo listo para soltarla al embalse</h2>
+      <dl class="review">
+        <dt>Nombre</dt><dd>${esc(f.nombre)} · ${esc(f.area)}</dd>
+        <dt>Proyecto</dt><dd><b>${esc(f.proyecto)}</b><br>${esc(f.descripcion)}</dd>
+        ${f.impacto.includes("tiempo")?`<dt>Tiempo que ganarías</dt><dd>${esc(f.horasMes)} horas al mes</dd>`:""}
+        ${f.impacto.includes("alcance")?`<dt>Meta de alcance</dt><dd>${esc(f.meta||"—")}</dd>`:""}
+      </dl>
+      <div class="nav"><button class="btn ghost" id="back">← Atrás</button><button class="btn go" id="submit">Soltar mi gota al embalse</button></div>
+    </div>`
+];
+
+function equiv(h){ const dias = (h*12/8).toFixed(0); return `≈ ${dias} días laborales al año (${(h*12).toLocaleString("es-CO")} horas)`; }
+
+function showStep(){
+  setProg();
+  $("#stepBox").innerHTML = steps[st]();
+  const nx = $("#next"), bk = $("#back");
+  if(bk) bk.onclick = ()=>{ st--; showStep(); };
+  if(st===0){
+    const inp = $("#fNombre"); inp.focus();
+    const chk = ()=> nx.disabled = !(f.nombre.trim() && f.area);
+    inp.oninput = ()=>{ f.nombre = inp.value; chk(); };
+    document.querySelectorAll("[data-area]").forEach(b=> b.onclick = ()=>{ f.area = b.dataset.area; document.querySelectorAll("[data-area]").forEach(x=>x.classList.toggle("sel", x===b)); chk(); });
+  }
+  if(st===1){
+    const p = $("#fProyecto"), d = $("#fDesc");
+    const chk = ()=> nx.disabled = !(f.proyecto.trim() && f.descripcion.trim().length>=15);
+    p.oninput = ()=>{ f.proyecto = p.value; chk(); };
+    d.oninput = ()=>{ f.descripcion = d.value; chk(); };
+    p.focus();
+  }
+  if(st===2){
+    document.querySelectorAll("[data-imp]").forEach(b=> b.onclick = ()=>{
+      const v = b.dataset.imp;
+      f.impacto = f.impacto.includes(v) ? f.impacto.filter(x=>x!==v) : [...f.impacto, v];
+      b.classList.toggle("sel"); nx.disabled = !needsDetails();
+    });
+  }
+  if(st===3){
+    const r = $("#fHoras"), m = $("#fMeta");
+    if(r){ $("#hEq").textContent = equiv(f.horasMes); r.oninput = ()=>{ f.horasMes = Number(r.value); $("#hVal").textContent = r.value; $("#hEq").textContent = equiv(f.horasMes); }; }
+    if(m){ m.oninput = ()=>{ f.meta = m.value; }; }
+  }
+  if(nx) nx.onclick = ()=>{ st++; showStep(); };
+  const sb = $("#submit");
+  if(sb) sb.onclick = async ()=>{
+    sb.disabled = true; sb.textContent = "Soltando gota…";
+    const rec = {
+      nombre: f.nombre.trim(), area: f.area, proyecto: f.proyecto.trim(), descripcion: f.descripcion.trim(),
+      impacto: f.impacto.join(" + "),
+      horasMes: f.impacto.includes("tiempo") ? f.horasMes : 0,
+      meta: f.impacto.includes("alcance") ? f.meta.trim() : ""
+    };
+    const ok = await send(rec);
+    if(!ok){ sb.disabled=false; sb.textContent="Reintentar"; alertBox("No pudimos guardar tu gota. Revisa tu conexión e inténtalo de nuevo."); return; }
+    showDone();
+  };
+}
+function alertBox(msg){ const n = document.createElement("div"); n.className="note"; n.textContent = msg; $("#stepBox .step").appendChild(n); }
+
+function showDone(){
+  $("#prog").querySelectorAll("span").forEach(s=>s.classList.add("on"));
+  $("#stepBox").innerHTML = `
+    <div class="done step">
+      <svg class="bigdrop" viewBox="0 0 90 120"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb748"/><stop offset="1" stop-color="#3361e2"/></linearGradient></defs><path d="M45 4 C45 4 8 52 8 78 a37 37 0 0 0 74 0 C82 52 45 4 45 4Z" fill="url(#dg)"/><ellipse cx="32" cy="74" rx="7" ry="12" fill="#fff" opacity=".45"/></svg>
+      <div class="kicker">Gota sumada</div>
+      <h2>Tu proyecto ya está en el embalse</h2>
+      <p class="help">La IA está analizando tu proyecto. En un rato verás en el muro tu propuesta de <b>siguiente nivel</b>: cómo hacerlo con IA, cómo construirlo y el impacto estimado.</p>
+      <div class="nav" style="justify-content:center"><button class="btn ghost" id="again">Sumar otro proyecto</button><button class="btn prim" id="toWall">Ver el muro</button></div>
+    </div>`;
+  $("#again").onclick = ()=>{ resetForm(); showStep(); };
+  $("#toWall").onclick = ()=>{ closeWiz(); dropAnim(); setTimeout(()=> $("#muro").scrollIntoView({behavior:"smooth"}), 1300); };
+  load();
+}
+function dropAnim(){
+  const d = document.createElement("div"); d.className = "falling";
+  d.innerHTML = `<svg viewBox="0 0 90 120" width="34" height="46"><path d="M45 4 C45 4 8 52 8 78 a37 37 0 0 0 74 0 C82 52 45 4 45 4Z" fill="#1fb748"/></svg>`;
+  $("#hero").appendChild(d); setTimeout(()=> d.remove(), 1500);
+}
+function openWiz(){ resetForm(); $("#wiz").classList.remove("hidden"); showStep(); }
+function closeWiz(){ $("#wiz").classList.add("hidden"); }
+$("#openWizard").onclick = openWiz;
+$("#closeWiz").onclick = closeWiz;
+
+/* ---------- arranque ---------- */
+load();
+setInterval(load, 20000);
+</script>
+</body>
+</html>
